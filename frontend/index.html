@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="author" content="Mariam Hany">
+        <meta name="description" content="Document RAG Chatbot">
+        <meta name="keywords" content="chatbot">
+        <meta charset="UTF-8">
+        <title>DocuBot</title>
+
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=send,summarize,forum,event_note,attach_file" />
+        <link rel="stylesheet" href="style/style.css">
+    </head>
+    <body>
+        <div class="main-container">
+            <!-- Header -->
+            <header class="header-container">
+                <img src="./assets/chatbot-icon.png">
+                <h1>DocuBot</h1>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+            </header>
+
+            <!-- Messages Display -->
+            <div class="messages-container">
+                <div class="user-message-container">
+                    <img src="./assets/chatbot-icon.png">
+                    <p>Hello DocuBot</p>
+                </div>
+
+                <div class="chatbot-message-container">
+                    <img src="./assets/chatbot-icon.png">
+                    <p>Hi</p>
+                </div>
+            </div>
+            <!-- Suggestions -->
+             <div class="suggestions-container">
+                <ul>
+                    <li>
+                        <span class="material-symbols-rounded">summarize</span>
+                        <p>Summarize my documents</p>
+                    </li>
+                    <li>
+                        <span class="material-symbols-rounded">forum</span>
+                        <p>Generate 5 questions and answers from my documents</p>
+                    </li>
+                    <li>
+                        <span class="material-symbols-rounded">event_note</span>
+                        <p>Extract Important Dates from my documents</p>
+                    </li>
+                </ul>
+             </div>
+
+            <!-- User Input -->
+             <div class="input-container">
+                <textarea class="user-input" placeholder="Type your message here..."></textarea>
+                <button class="material-symbols-rounded">attach_file</button>
+                <button class="material-symbols-rounded">send</button>
+             </div>
+
+        </div>
+        <script src="scripts/scripts.js"></script>
+    </body>
+</html>
