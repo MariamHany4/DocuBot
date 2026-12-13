@@ -31,5 +31,5 @@ app.add_middleware(
 def startup_event():
     initialize_bm25()
 
-app.include_router(chat_router)
 app.include_router(ingestion_router)
+app.include_router(chat_router)

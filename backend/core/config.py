@@ -1,7 +1,8 @@
 import os
 from dotenv import load_dotenv
 from pathlib import Path
-
+import warnings
+warnings.filterwarnings('ignore')
 
 
 #Initialize base directory and load .env
@@ -16,7 +17,6 @@ GEMINI_API_KEY=os.getenv("GEMINI_API_KEY")
 EMBEDDER_MODEL_NAME=os.getenv("EMBEDDER_MODEL_NAME")
 
 RESPONSE_MODEL_NAME=os.getenv("RESPONSE_MODEL_NAME")
-print("RESPONSE MODEL:", RESPONSE_MODEL_NAME)
 
 RERANKER_MODEL_NAME=os.getenv("RERANKER_MODEL_NAME")
 SPARSE_SEARCH_MODEL_NAME=os.getenv("SPARSE_SEARCH_MODEL_NAME")
