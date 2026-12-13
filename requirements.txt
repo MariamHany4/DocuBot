@@ -2,6 +2,12 @@ pandas
 torch
 transformers
 anthropic
+sentence_transformers
+fastembed
+peft
+rank-bm25
+python-multipart
+google-genai
 
 pydantic
 fastapi 
@@ -15,4 +21,4 @@ langchain-groq
 
 pypdf
 python-dotenv
-pinecone[grpc]
+chromadb

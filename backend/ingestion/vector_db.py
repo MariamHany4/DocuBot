@@ -1,39 +1,41 @@
 import pandas as pd
-import os 
-from core.config import PINECONE_API_KEY
-from core.config import PINECONE_INDEX_NAME
-from core.config import PINECONE_INDEX_HOST
-
-from pinecone.grpc import PineconeGRPC as Pinecone
+import chromadb
+from backend.core.config import CHROMA_DB_PATH
 
 
-from core.config import pc
+client = chromadb.PersistentClient(path=CHROMA_DB_PATH)
 
+collection = client.get_or_create_collection(
+    name="chatbot",
+    metadata={"hnsw:space": "cosine"}
+)
 
 def insert_into_vdb(df):
 
-    index = pc.Index(host=PINECONE_INDEX_HOST)
-
-    # Prepare DataFrame for Pinecone
+    # Prepare DataFrame for ChromaDB
     upload_df = pd.DataFrame({
         'id': df['chunk_id'].astype(str),
-        'values': df['embedding'].apply(list),
-        'metadata': df.apply(
+        'embeddings': df['embedding'].apply(
+            lambda x: x.detach().cpu().numpy().astype(float).tolist()
+        ),
+        'documents': df['text'],
+        'metadatas': df.apply(
             lambda row: {
-                'text': row['text'],
-                'source': row['source'],
-                'page_label': row['page_label'],
-                'page_id': row['page_id']
+                'source': str(row['source']),
+                'page_label': str(row['page_label']),
+                'page_id': str(row['page_id'])
             },
             axis=1
         )
     })
 
-    # Upload
-    response = index.upsert_from_dataframe(
-        upload_df,
-        namespace="chatbot",
-        batch_size=500
+    collection.upsert(
+        ids=upload_df['id'].tolist(),
+        embeddings=upload_df['embeddings'].tolist(),
+        documents=upload_df['documents'].tolist(),
+        metadatas=upload_df['metadatas'].tolist()
     )
 
-    print(f"Uploaded: {response.upserted_count} vectors")
+    print(f"Uploaded: {len(upload_df)} vectors")
+    print("ChromaDB collection count:", collection.count())
+

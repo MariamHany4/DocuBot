@@ -1,16 +1,16 @@
-from core.models import response_model
-from core.config import RESPONSE_MODEL_NAME
+from backend.core.models import response_model
+from backend.core.config import RESPONSE_MODEL_NAME
 
 
 def generate_response(final_prompt):
-    response = response_model.messages.create(
+    print(RESPONSE_MODEL_NAME)
+    response = response_model.models.generate_content(
         model=RESPONSE_MODEL_NAME,
-        max_tokens=2048,
-        messages=[
-            {"role": "user", "content": final_prompt}
-        ]
+        contents=final_prompt,
+        config={
+            "max_output_tokens": 2048
+        }
     )
 
-    answer = response.content[0].text
 
-    return answer
+    return response.text

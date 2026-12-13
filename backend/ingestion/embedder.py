@@ -1,5 +1,5 @@
 
-from core.models import embedding_model
+from backend.core.models import embedding_model
 
 def embedding(df):
     text=df['text'].tolist()

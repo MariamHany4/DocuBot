@@ -6,6 +6,8 @@ def clean_text(df):
 
     df['text'] = df['text'].apply(clean_single_text)
 
+    df['text'] = remove_repeated_headers_footers(df['text'].tolist())
+
     return df
 
 
@@ -39,8 +41,6 @@ def clean_single_text(text):
     # Remove leading and trailing whitespace
     text = text.strip()
 
-    # Remove repeated headers and footers
-    text=remove_repeated_headers_footers(text)
 
     
     return text

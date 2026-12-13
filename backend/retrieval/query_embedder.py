@@ -1,11 +1,11 @@
-from core.models import embedding_model
+from backend.core.models import embedding_model
 
 def query_embedding(query):
-    # Encode query
+
     query_embeddings = embedding_model.encode(
-        texts=query,
+        texts=[query],  # Wrap query in a list
         task="retrieval",
         prompt_name="query",
     )
 
-    return query_embeddings
+    return query_embeddings[0].detach().cpu().numpy().tolist()

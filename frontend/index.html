@@ -24,30 +24,21 @@
 
             <!-- Messages Display -->
             <div class="messages-container">
-                <div class="user-message-container">
-                    <img src="./assets/chatbot-icon.png">
-                    <p>Hello DocuBot</p>
-                </div>
-
-                <div class="chatbot-message-container">
-                    <img src="./assets/chatbot-icon.png">
-                    <p>Hi</p>
-                </div>
             </div>
             <!-- Suggestions -->
              <div class="suggestions-container">
                 <ul>
                     <li>
                         <span class="material-symbols-rounded">summarize</span>
-                        <p>Summarize my documents</p>
+                        <p class="ready-query">Summarize my documents</p>
                     </li>
                     <li>
                         <span class="material-symbols-rounded">forum</span>
-                        <p>Generate 5 questions and answers from my documents</p>
+                        <p class="ready-query">Generate 5 questions and answers from my documents</p>
                     </li>
                     <li>
                         <span class="material-symbols-rounded">event_note</span>
-                        <p>Extract Important Dates from my documents</p>
+                        <p class="ready-query">Extract Important Dates from my documents</p>
                     </li>
                 </ul>
              </div>
@@ -55,8 +46,9 @@
             <!-- User Input -->
              <div class="input-container">
                 <textarea class="user-input" placeholder="Type your message here..."></textarea>
-                <button class="material-symbols-rounded">attach_file</button>
-                <button class="material-symbols-rounded">send</button>
+                <span class="material-symbols-rounded" id="attach_file_button">attach_file</span>
+                <input type="file" id="file_input" accept=".pdf">
+                <button class="material-symbols-rounded" id="send_button">send</button>
              </div>
 
         </div>

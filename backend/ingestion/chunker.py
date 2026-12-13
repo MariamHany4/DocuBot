@@ -8,9 +8,10 @@ from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from langchain_core.documents import Document
+from langchain_core.prompts import PromptTemplate
 
-from core.models import llm
-
+from backend.core.models import llm
+from backend.core.config import CHUNKING_PROMPT
 
 def recursive_split(sections):
 
@@ -49,35 +50,10 @@ def agentic_chunk(section):
         for i, paragraph in enumerate(paragraphs)
     )
 
-    prompt = f"""
-    You are an expert document chunking agent.
 
-    Your task is to group paragraphs into semantically coherent chunks.
-
-    Rules:
-    1. Group paragraphs that discuss the same topic.
-    2. Keep related explanations, examples, and definitions together.
-    3. Do not rewrite, summarize, or modify the paragraphs.
-    4. Do not omit any paragraph.
-    5. Do not duplicate paragraphs.
-    6. Preserve the original paragraph order.
-    7. Return only valid JSON.
-
-    Return this format:
-    {{
-        "groups": [
-            [0, 1],
-            [2],
-            [3, 4]
-        ]
-    }}
-
-    Each number represents a paragraph ID.
-
-    PARAGRAPHS:
-    {numbered_paragraphs}
-    """
-
+    prompt=PromptTemplate(template=CHUNKING_PROMPT,input_variables=["numbered_paragraphs"])
+    prompt=prompt.format(numbered_paragraphs=numbered_paragraphs)
+    
     response = llm.invoke(prompt)
 
     try:
