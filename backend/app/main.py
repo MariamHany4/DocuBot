@@ -1,5 +1,4 @@
 #main fastapi app
-
 from fastapi import FastAPI,status,HTTPException
 from backend.app.routes.chat_route import router as chat_router
 from backend.app.routes.ingestion_route import router as ingestion_router
@@ -14,11 +13,6 @@ from fastapi.middleware.cors import CORSMiddleware
 
 database_models.Base.metadata.create_all(bind=engine)
 
-
-
-
-
-
 app=FastAPI()
 app.add_middleware(
     CORSMiddleware,
@@ -27,6 +21,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 @app.on_event("startup")
 def startup_event():
     initialize_bm25()

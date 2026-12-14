@@ -16,18 +16,13 @@ async def upload_file(file: Annotated[UploadFile, File(description="Upload a fil
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Invalid file type. Only PDF files are allowed."
         )
-    if not file.filename or not file.filename.lower().endswith(".pdf"):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid PDF filename."
-        )
+
     file_path = UPLOAD_DIR / file.filename
     try:
         with open(file_path, "wb") as f:
             shutil.copyfileobj(file.file, f)
         ingest_data(file_path)
     except Exception as e:
-        
         traceback.print_exc()
 
         raise HTTPException(
@@ -36,8 +31,7 @@ async def upload_file(file: Annotated[UploadFile, File(description="Upload a fil
         )
     finally:
         await file.close()
-    
-      
+              
     return {
         "message": "File uploaded and ingested successfully.",
         "filename": file.filename

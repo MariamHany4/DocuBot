@@ -11,5 +11,4 @@ def generate_response(final_prompt):
         }
     )
 
-
     return response.text

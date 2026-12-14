@@ -1,3 +1,4 @@
+#Setting up BM25 which is our model for sparse search (keyword search)
 import re
 from rank_bm25 import BM25Okapi
 

@@ -4,7 +4,6 @@ from typing import List
 
 class UserRequest(BaseModel):
     session_id:str
-    #user_id:int
     message:str
 
 
