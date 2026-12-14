@@ -2,6 +2,10 @@
 .env.*
 !.env.example
 
+.db
+.db.*
+!.db.example
+
 venv/
 .venv/
 __pycache__/
@@ -9,3 +13,4 @@ __pycache__/
 
 node_modules/
 dist/
+chroma_db
