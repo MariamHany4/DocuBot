@@ -45,10 +45,7 @@ function displayUserMessage(message, save = true) {
     scrollToBottom();
 }
 
-
 function displayAIMessage(message, save = true) {
-
-    console.log("displayAIMessage called with:", message);
 
     const div = document.createElement("div");
     div.className = "chatbot-message-container";
@@ -61,11 +58,7 @@ function displayAIMessage(message, save = true) {
 
     div.appendChild(img);
     div.appendChild(p);
-
     messages_container.appendChild(div);
-
-    console.log("Message container:", div);
-    console.log("Messages container:", messages_container);
 
     if (save) {
         saveMessage("ai", message);
@@ -73,7 +66,6 @@ function displayAIMessage(message, save = true) {
 
     scrollToBottom();
 }
-
 
 function loadMessages() {
 
@@ -89,7 +81,6 @@ function loadMessages() {
     });
 
 }
-
 
 async function sendMessage(message, session_id) {
 
@@ -109,24 +100,16 @@ async function sendMessage(message, session_id) {
             })
         });
 
-        console.log("HTTP Status:", response.status);
-
         if (!response.ok) {
             throw new Error("Failed to get response from server");
         }
 
         const data = await response.json();
 
-        console.log("Full API Response:", data);
-        console.log("AI Response:", data.response);
-
         displayAIMessage(data.response);
 
-        console.log("AI message added to DOM");
-
     } catch (error) {
-        console.error("Chat error:", error);
-        //displayAIMessage(error.message);
+        console.error(error);
         displayAIMessage("Sorry, something went wrong. Please try again.");
     }
 }

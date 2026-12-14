@@ -2,13 +2,15 @@
 .env.*
 !.env.example
 
+.db
+.db.*
+!.db.example
+
 venv/
 .venv/
 __pycache__/
 *.pyc
-.db
 
 node_modules/
 dist/
-uploads/
 chroma_db

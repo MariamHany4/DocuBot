@@ -10,5 +10,4 @@ def load_file(file):
         'page_label':[doc[i].metadata.get('page_label') for i in range(len(doc))],
         'page_id':[doc[i].metadata.get('page') for i in range(len(doc))]
     })
-
     return df 

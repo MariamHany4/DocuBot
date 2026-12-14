@@ -11,13 +11,14 @@ Instructions:
 7. Only cite sources that actually support your answer.
 8. If multiple sources are relevant, use all of them.
 
-Chat History:
-{chat_history}
+
+Retrieved Context:
+{ranked_relevant_chunks}
 
 User Query:
 {query}
 
-Retrieved Context:
-{ranked_relevant_chunks}
+Chat History:
+{chat_history}
 
 Answer:
