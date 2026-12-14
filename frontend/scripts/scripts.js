@@ -60,18 +60,16 @@ async function attach_file(){
     }
     
 }
-
 function displayMessage(role, text) {
 
     const new_div = document.createElement("div");
-    const p = document.createElement("p");
 
-    p.innerHTML = marked.parse(text);
-    //p.textContent = text;
-    new_div.appendChild(p);
-
-    if (role == "user") {
+    if (role === "user") {
         new_div.className = "user-message-container";
+
+        const p = document.createElement("p");
+        p.textContent = text;
+        new_div.appendChild(p);
     }
     else {
         new_div.className = "chatbot-message-container";
@@ -79,13 +77,45 @@ function displayMessage(role, text) {
         const new_img = document.createElement("img");
         new_img.src = "./assets/chatbot-icon.png";
 
-        new_div.prepend(new_img);
+        const response_content = document.createElement("div");
+        response_content.className = "chatbot-response";
+
+        response_content.innerHTML = marked.parse(text);
+
+        new_div.appendChild(new_img);
+        new_div.appendChild(response_content);
     }
 
     messages.appendChild(new_div);
-
     messages.scrollTop = messages.scrollHeight;
 }
+
+
+// function displayMessage(role, text) {
+
+//     const new_div = document.createElement("div");
+//     const p = document.createElement("p");
+
+//     p.innerHTML = marked.parse(text);
+//     //p.textContent = text;
+//     new_div.appendChild(p);
+
+//     if (role == "user") {
+//         new_div.className = "user-message-container";
+//     }
+//     else {
+//         new_div.className = "chatbot-message-container";
+
+//         const new_img = document.createElement("img");
+//         new_img.src = "./assets/chatbot-icon.png";
+
+//         new_div.prepend(new_img);
+//     }
+
+//     messages.appendChild(new_div);
+
+//     messages.scrollTop = messages.scrollHeight;
+// }
 
 
 async function sendMessage(text){

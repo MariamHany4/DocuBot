@@ -88,23 +88,51 @@ body {
 .file-success-message .material-symbols-rounded {
     font-size: 20px;
 }
-.chatbot-message-container p {
-    line-height: 1.6;
-}
-
-.chatbot-message-container ul,
-.chatbot-message-container ol {
-    padding-left: 25px;
-}
 
 
 .user-message-container,
 .chatbot-message-container {
     display: flex;
     align-items: flex-start;
-    margin-bottom: 8px;
     gap: 12px;
-    max-width: 85%;
+    max-width: 90%;
+}
+
+.chatbot-response {
+    background: #f0f0f0;
+    padding: 15px 20px;
+    border-radius: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.chatbot-response p {
+    margin: 0 0 10px;
+}
+
+.chatbot-response p:last-child {
+    margin-bottom: 0;
+}
+
+.chatbot-response h1,
+.chatbot-response h2,
+.chatbot-response h3 {
+    margin: 12px 0 8px;
+}
+
+.chatbot-response ul,
+.chatbot-response ol {
+    padding-left: 25px;
+    margin: 8px 0 12px;
+}
+
+.chatbot-response li {
+    margin-bottom: 5px;
+}
+
+.chatbot-response strong {
+    font-weight: 700;
 }
 
 .user-message-container {
