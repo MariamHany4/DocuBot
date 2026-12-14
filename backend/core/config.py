@@ -30,7 +30,6 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 #Prompt template files
 GENERATION_PROMPT_FILE=os.path.join(BASE_DIR,'backend/prompt_templates/generation_prompt.txt')
-CHUNKING_PROMPT_FILE=os.path.join(BASE_DIR,'backend/prompt_templates/chunking_prompt.txt')
 
 #Chroma DB Path
 CHROMA_DB_PATH = os.path.join(BASE_DIR, "chroma_db")
@@ -38,6 +37,3 @@ CHROMA_DB_PATH = os.path.join(BASE_DIR, "chroma_db")
 #Loading prompt templates
 with open(GENERATION_PROMPT_FILE, "r", encoding="utf-8") as f:
     RAG_PROMPT = f.read()
-
-with open(CHUNKING_PROMPT_FILE,'r',encoding='utf-8') as f:
-    CHUNKING_PROMPT=f.read()
