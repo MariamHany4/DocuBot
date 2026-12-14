@@ -1,4 +1,4 @@
-# DocuBot – PDF-Based RAG Chatbot
+# DocuBot – PDF-Based RAG Chatbot 
 
 DocuBot is a Retrieval-Augmented Generation (RAG) chatbot that allows users to upload PDF documents and interact with their content through natural language questions.
 
