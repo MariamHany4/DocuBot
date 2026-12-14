@@ -69,10 +69,40 @@ body {
     scroll-behavior: smooth;
 }
 
+/* File upload success message */
+.file-success-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    max-width: 80%;
+    margin: 12px auto;
+    padding: 10px 16px;
+    background-color: #e8f7ee;
+    color: #21834a;
+    border: 1px solid #c5ebd2;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.file-success-message .material-symbols-rounded {
+    font-size: 20px;
+}
+.chatbot-message-container p {
+    line-height: 1.6;
+}
+
+.chatbot-message-container ul,
+.chatbot-message-container ol {
+    padding-left: 25px;
+}
+
+
 .user-message-container,
 .chatbot-message-container {
     display: flex;
     align-items: flex-start;
+    margin-bottom: 8px;
     gap: 12px;
     max-width: 85%;
 }

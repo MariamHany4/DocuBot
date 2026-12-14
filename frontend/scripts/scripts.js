@@ -1,3 +1,9 @@
+window.addEventListener("beforeunload", function () {
+    console.log("PAGE IS RELOADING!");
+});
+
+
+//setting session id
 let session_id = sessionStorage.getItem("session_id");
 
 if (!session_id) {
@@ -5,159 +11,146 @@ if (!session_id) {
     sessionStorage.setItem("session_id", session_id);
 }
 
-const messages_container = document.querySelector('.messages-container');
-let messages = JSON.parse(sessionStorage.getItem("messages")) || [];
 
-function saveMessage(role, message) {
-    messages.push({ role: role, message: message });
-    sessionStorage.setItem("messages", JSON.stringify(messages));
-}
+//getting variables
+const input = document.querySelector(".user-input");
+const messages = document.querySelector(".messages-container");
+const suggestions_queries = document.querySelectorAll(".ready-query");
+const attaching_files = document.getElementById("file_input");
+const send_button = document.getElementById("send_button");
 
-
-const user_input = document.querySelector('.user-input')
-const send_btn = document.getElementById('send_button')
-
-const ready_queries=document.getElementsByClassName("ready-query")
-
-const file_input = document.getElementById('file_input');
+//functions
 
 
-function scrollToBottom() {
-    messages_container.scrollTop = messages_container.scrollHeight;
-}
+async function attach_file(){
+    const file = attaching_files.files[0];
 
+    if (!file) 
+        return;
 
-function displayUserMessage(message, save = true) {
-
-    const div = document.createElement("div");
-    div.className = "user-message-container";
-
-    const p = document.createElement("p");
-    p.innerText = message;
-
-    div.appendChild(p);
-    messages_container.appendChild(div);
-
-    if (save) {
-        saveMessage("user", message);
-    }
-
-    scrollToBottom();
-}
-
-function displayAIMessage(message, save = true) {
-
-    const div = document.createElement("div");
-    div.className = "chatbot-message-container";
-
-    const img = document.createElement("img");
-    img.src = "./assets/chatbot-icon.png";
-
-    const p = document.createElement("p");
-    p.innerText = message;
-
-    div.appendChild(img);
-    div.appendChild(p);
-    messages_container.appendChild(div);
-
-    if (save) {
-        saveMessage("ai", message);
-    }
-
-    scrollToBottom();
-}
-
-function loadMessages() {
-
-    messages.forEach((item) => {
-
-        if (item.role === "user") {
-            displayUserMessage(item.message, false);
-        } 
-        else if (item.role === "ai") {
-            displayAIMessage(item.message, false);
-        }
-
+    const formData = new FormData();
+    formData.append("file", file);
+    let response=await fetch("http://127.0.0.1:8000/uploadfile/",{
+        method: "POST",
+        body: formData
     });
+    if (response.ok) 
+    {
+        const data = await response.json();
 
+        const success_message = document.createElement("div");
+        success_message.className = "file-success-message";
+
+        const icon = document.createElement("span");
+        icon.className = "material-symbols-rounded";
+        icon.innerText = "check_circle";
+
+        const message = document.createElement("span");
+        message.innerText = data.filename + " uploaded successfully!";
+
+        success_message.appendChild(icon);
+        success_message.appendChild(message);
+
+        document.querySelector(".messages-container").appendChild(success_message);
+
+        attaching_files.value = "";
+    } 
+    else {
+        throw new Error("Failed to upload and ingest the file");
+    }
+    
 }
 
-async function sendMessage(message, session_id) {
+function displayMessage(role, text) {
 
-    if (!message.trim()) return;
+    const new_div = document.createElement("div");
+    const p = document.createElement("p");
 
-    displayUserMessage(message);
+    p.innerHTML = marked.parse(text);
+    //p.textContent = text;
+    new_div.appendChild(p);
 
-    try {
-        const response = await fetch("http://127.0.0.1:8000/chat/", {
+    if (role == "user") {
+        new_div.className = "user-message-container";
+    }
+    else {
+        new_div.className = "chatbot-message-container";
+
+        const new_img = document.createElement("img");
+        new_img.src = "./assets/chatbot-icon.png";
+
+        new_div.prepend(new_img);
+    }
+
+    messages.appendChild(new_div);
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+
+async function sendMessage(text){
+
+    displayMessage("user",text);
+    try
+    {
+        let response = await fetch("http://127.0.0.1:8000/chat/",{
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                session_id: session_id,
-                message: message
+                session_id:session_id,
+                message:text
             })
-        });
+
+        })
 
         if (!response.ok) {
             throw new Error("Failed to get response from server");
         }
 
-        const data = await response.json();
-
-        displayAIMessage(data.response);
-
-    } catch (error) {
+        const data=await response.json();
+        console.log(data.response)
+        displayMessage("assistant",data.response)
+    }
+    catch (error) {
         console.error(error);
-        displayAIMessage("Sorry, something went wrong. Please try again.");
+        displayMessage("assistant","Sorry, something went wrong. Please try again.");
     }
 }
 
-function myfun(e) {
-    sendMessage(e.currentTarget.innerText, session_id);
-}
+function myfunc1(e) {
+    e.preventDefault();
 
+    const clicked_element = e.currentTarget;
 
-function myfun2() {
-    const message = user_input.value.trim();
-
-    if (!message) return;
-
-    sendMessage(message, session_id);
-    user_input.value = "";
-}
-
-
-async function attach_file() {
-
-    const file = file_input.files[0];
-
-    if (!file) return;
-
-    const formData = new FormData();
-    formData.append("file", file);
-
-    const response = await fetch("http://127.0.0.1:8000/uploadfile/", {
-        method: "POST",
-        body: formData
-    });
-
-    if (!response.ok) {
-        throw new Error("Failed to upload and ingest the file");
+    if (clicked_element.classList.contains("ready-query")) {
+        sendMessage(clicked_element.innerText);
     }
+    else {
+        const text = input.value.trim();
 
+        if (text === "")
+            return;
 
-    file_input.value = "";
+        sendMessage(text);
+        input.value = "";
+    }
 }
- 
 
 
-for(var i=0;i<ready_queries.length;i++)
-    ready_queries[i].addEventListener("click",myfun);
+//adding events
 
+attaching_files.addEventListener('change',attach_file);
 
-send_btn.addEventListener("click",myfun2)
+for(var i=0;i<suggestions_queries.length;i++)
+{
+    suggestions_queries[i].addEventListener('click',myfunc1);
+}
 
-file_input.addEventListener("change", attach_file);
-loadMessages();
+send_button.addEventListener('click',myfunc1);
+
+const attach_button = document.getElementById("attach_file_button");
+attach_button.addEventListener("click", () => {
+    attaching_files.click();
+});
