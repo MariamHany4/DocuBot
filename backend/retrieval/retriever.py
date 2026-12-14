@@ -1,6 +1,6 @@
 """
-Receive Query > Query Processing > Query Embedding >
-Similarity Search > Reranking > Prompt Generation > LLM
+Receive Query > Query Embedding > Similarity Search >
+Reranking > Prompt Generation > LLM
 """
 
 from backend.retrieval.query_embedder import query_embedding

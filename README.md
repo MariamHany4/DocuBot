@@ -8,7 +8,7 @@ It processes uploaded documents, extracts and preprocesses their content, create
 
 - **PDF Upload:** Upload PDF documents for processing and indexing.
 - **Text Preprocessing:** Clean extracted text by normalizing Unicode, removing unnecessary characters, fixing broken words, and handling repeated headers and footers.
-- **Hybrid Chunking:** Combine recursive text splitting with LLM-based agentic chunking to preserve semantic relationships between paragraphs.
+- **Chunking:** Recursive Character Text Splitting with chunk size 1000 and chunk overlap 200
 - **Vector Storage:** Store document embeddings and metadata in ChromaDB.
 - **Hybrid Retrieval:** Retrieve relevant document chunks using dense vector search and sparse BM25 search.
 - **Reranking:** Improve retrieval relevance using a cross-encoder reranking model.
@@ -25,7 +25,7 @@ It processes uploaded documents, extracts and preprocesses their content, create
 | Relational Database | SQLite |
 | PDF Loading | LangChain PyPDFLoader |
 | Text Processing | Python, Pandas, Regex |
-| Chunking | Recursive Character Text Splitter + Agentic Chunking |
+| Chunking | Recursive Character Text Splitter |
 | Embedding Model | `jinaai/jina-embeddings-v5-text-nano` |
 | Sparse Retrieval | BM25 |
 | Reranker | `cross-encoder/ms-marco-MiniLM-L6-v2` |
@@ -69,30 +69,22 @@ The preprocessing stage includes:
 
 ### Step 3: Document Chunking
 
-DocuBot uses a hybrid chunking strategy combining recursive splitting and agentic chunking.
+DocuBot uses a Recursive Character Text Splitter for chunking.
 
-**A. Recursive Chunking**
+**Recursive Chunking**
 
 Uses LangChain's `RecursiveCharacterTextSplitter` with:
 
 - Chunk size: `3000` characters.
 - Chunk overlap: `200` characters.
-- Separators: paragraphs, newlines, sentences, spaces, and individual characters.
+- Separators with the following priorites from highest to lowest: 
+        1. paragraphs(\n\n)
+        2. newlines (\n)
+        3. sentences (.)
+        4. spaces
+        5. Individual characters (used as the last option)
 
 This creates smaller sections while maintaining some contextual overlap.
-
-**B. Agentic Chunking**
-
-An LLM-based approach is then applied to the recursively generated sections.
-
-- Extract paragraphs from each section.
-- Assign each paragraph a unique index.
-- Send the numbered paragraphs to an LLM using a predefined chunking prompt.
-- The LLM groups paragraphs according to their semantic relationships.
-- Reconstruct chunks using the original paragraphs without rewriting or modifying their content.
-- Validate the output to ensure every paragraph appears exactly once.
-
-If the LLM returns invalid JSON or an invalid grouping, the original section is preserved as a fallback.
 
 ### Step 4: Embedding Generation
 
@@ -235,7 +227,7 @@ The frontend is built using standard web technologies:
 ### 1. Clone the Repository
 
 ```bash
-git clone "https://github.com/MariamHany4/DocuBot"
+git clone https://github.com/MariamHany4/DocuBot.git
 cd DocuBot
 ```
 
@@ -279,58 +271,3 @@ API documentation:
 ### 6. Run the Frontend
 
 Open `frontend/index.html` using a local development server or configure your preferred frontend server.
-
-## How It Works
-
-
-             PDF Upload
-                  |
-                  v
-          PDF Text Extraction
-                  |
-                  v
-          Text Preprocessing
-                  |
-                  v
-           Recursive Chunking
-                  |
-                  v
-            Agentic Chunking
-                  |
-                  v
-           Embedding Generation
-                  |
-                  v
-               ChromaDB
-                  |
-                  |
-            User Query
-                    |
-                    v
-            Query Embedding
-                    |
-                    v
-                Hybrid Search
-            /             \
-        Dense Search     BM25 Search
-            \             /
-                    |
-                    v
-                Reranking
-                    |
-                    v
-            Prompt Construction
-                    |
-            +-----+------+
-            |            |
-        Retrieved     Chat History
-        Chunks       (SQLite)
-            |            |
-            +-----+------+
-                    |
-                    v
-            Gemini LLM
-                    |
-                    v
-            Generated Answer
-'''
