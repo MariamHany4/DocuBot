@@ -4,6 +4,10 @@ DocuBot is a Retrieval-Augmented Generation (RAG) chatbot that allows users to u
 
 It processes uploaded documents, extracts and preprocesses their content, creates semantically meaningful chunks, and stores their embeddings in ChromaDB. When a user asks a question, DocuBot retrieves relevant information using hybrid search, reranks the retrieved chunks, and generates a context-aware response using Google's Gemini model.
 
+## Live Demo
+
+[DocuBot Demo](https://drive.google.com/file/d/17c2XR1LyL1DeTSasgfZUwhDfnB-PTMT2/view?usp=sharing)
+
 ## Features
 
 - **PDF Upload:** Upload PDF documents for processing and indexing.
