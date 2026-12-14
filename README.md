@@ -304,32 +304,33 @@ Open `frontend/index.html` using a local development server or configure your pr
                ChromaDB
                   |
                   |
-       User Query
-            |
-            v
-       Query Embedding
-            |
-            v
-        Hybrid Search
-       /             \
-  Dense Search     BM25 Search
-       \             /
-            |
-            v
-          Reranking
-            |
-            v
-      Prompt Construction
-            |
-      +-----+------+
-      |            |
-  Retrieved     Chat History
-   Chunks       (SQLite)
-      |            |
-      +-----+------+
-            |
-            v
-       Gemini LLM
-            |
-            v
-      Generated Answer
+            User Query
+                    |
+                    v
+            Query Embedding
+                    |
+                    v
+                Hybrid Search
+            /             \
+        Dense Search     BM25 Search
+            \             /
+                    |
+                    v
+                Reranking
+                    |
+                    v
+            Prompt Construction
+                    |
+            +-----+------+
+            |            |
+        Retrieved     Chat History
+        Chunks       (SQLite)
+            |            |
+            +-----+------+
+                    |
+                    v
+            Gemini LLM
+                    |
+                    v
+            Generated Answer
+'''
