@@ -7,7 +7,11 @@ client = chromadb.PersistentClient(path=CHROMA_DB_PATH)
 
 collection = client.get_or_create_collection(
     name="chatbot",
-    metadata={"hnsw:space": "cosine"}
+    metadata={"hnsw:space": "cosine"} 
+    #HNSW Hierarchical Navigable Small World
+    #its an Approximate Nearest Neighbor (ANN) algorithm used to 
+    #efficiently find similar vectors in a vector database
+    #cosine similarity measures the angle between two embedding vectors
 )
 
 def insert_into_vdb(df):

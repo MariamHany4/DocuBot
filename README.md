@@ -98,6 +98,8 @@ Generate vector embeddings for the final document chunks using:
 
 Each chunk is transformed into a numerical vector representation.
 
+Jina Embeddings is a multilingual embedding model.
+
 ### Step 5: Vector Database Storage
 
 Store the generated embeddings in ChromaDB along with their corresponding text and metadata.
@@ -255,7 +257,19 @@ pip install -r requirements.txt
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file and configure the required API credentials and model settings.
+Create a `.env` file in the project root directory and configure the following environment variables:
+
+| Environment Variable | Description | Value |
+|---|---|---|
+| `GEMINI_API_KEY` | Google Gemini API key | `your_gemini_api_key` |
+| `EMBEDDER_MODEL_NAME` | Embedding model for generating vector representations | `jinaai/jina-embeddings-v5-text-nano` |
+| `RESPONSE_MODEL_NAME` | LLM used to generate chatbot responses | `gemini-3.5-flash-lite` |
+| `RERANKER_MODEL_NAME` | Cross-encoder model used to rerank retrieved documents | `cross-encoder/ms-marco-MiniLM-L6-v2` |
+| `SPARSE_SEARCH_MODEL_NAME` | Model used for sparse BM25 retrieval | `Qdrant/bm25` |
+| `GROQ_API_KEY` | Groq API key | `your_groq_api_key` |
+| `LLM_TEMP` | Controls the randomness of LLM responses | `0` |
+| `DATABASE_URL` | Database connection URL | `sqlite:///./docubot.db` |
+| `UPLOAD_DIR_PATH` | Directory where uploaded files are stored | `./uploads` |
 
 
 ### 5. Start the Backend

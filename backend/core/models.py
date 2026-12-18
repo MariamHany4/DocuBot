@@ -7,20 +7,12 @@ from sentence_transformers import CrossEncoder
 from fastembed import SparseTextEmbedding
 from google import genai
 
-from backend.core.config import AGENTIC_CHUNKING_MODEL_NAME
 from backend.core.config import LLM_TEMP
 from backend.core.config import EMBEDDER_MODEL_NAME
 from backend.core.config import RERANKER_MODEL_NAME
 from backend.core.config import SPARSE_SEARCH_MODEL_NAME
 from backend.core.config import GEMINI_API_KEY
 from backend.core.config import GROQ_API_KEY
-
-
-llm = ChatGroq(
-    model=AGENTIC_CHUNKING_MODEL_NAME,
-    temperature=float(LLM_TEMP),
-    api_key=GROQ_API_KEY
-)
 
 
 response_model = genai.Client(api_key=GEMINI_API_KEY)
